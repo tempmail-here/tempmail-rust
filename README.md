@@ -2,6 +2,8 @@
 
 Receive email in applications you control with the async [TempMail.here v1 API](https://tempmail.here/docs/) client. Use stable Rust and a Tokio runtime.
 
+[TempMail.here](https://tempmail.here/) · [Developer Center](https://tempmail.here/docs/)
+
 ## Install from source
 
 Clone this repository next to your application as `tempmail-rust`. Add these dependencies to your application's Cargo.toml.
