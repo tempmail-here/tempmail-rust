@@ -1,0 +1,19 @@
+[package]
+name = "tempmail-here"
+version = "0.1.0"
+edition = "2024"
+description = "Async Rust client for the TempMail.here v1 API"
+repository = "https://github.com/tempmail-here/tempmail-rust"
+homepage = "https://tempmail.here/docs/"
+license = "MIT"
+include = ["src/**", "examples/**", "fixtures.json", "README.md", "LICENSE", "CHANGELOG.md", "Cargo.lock"]
+
+[dependencies]
+reqwest = { version = "0.12.24", default-features = false, features = ["rustls-tls", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["time"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "serde"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }

@@ -1,0 +1,144 @@
+{
+  "usage": {
+    "method": "GET",
+    "path": "/usage",
+    "status": 200,
+    "response": {
+      "usage": {
+        "included": 200,
+        "cap": null,
+        "limit": 200,
+        "used": 1,
+        "remaining": 199,
+        "resetAt": "2027-01-01T00:00:00.000Z",
+        "perMinute": 10
+      },
+      "requestId": "12345678-1234-4123-8123-123456789012"
+    },
+    "type": "application/json"
+  },
+  "domains": {
+    "method": "GET",
+    "path": "/domains",
+    "status": 200,
+    "response": {
+      "domains": [
+        "example.org"
+      ],
+      "requestId": "12345678-1234-4123-8123-123456789012"
+    },
+    "type": "application/json"
+  },
+  "listInboxes": {
+    "method": "GET",
+    "path": "/inboxes",
+    "status": 200,
+    "response": {
+      "items": [
+        {
+          "id": "12",
+          "address": "qa@example.org",
+          "expiresAt": "2027-01-01T00:00:00.000Z",
+          "short": false
+        }
+      ],
+      "next": null,
+      "requestId": "12345678-1234-4123-8123-123456789012"
+    },
+    "type": "application/json"
+  },
+  "createInbox": {
+    "method": "POST",
+    "path": "/inboxes",
+    "status": 201,
+    "response": {
+      "id": "12",
+      "address": "qa@example.org",
+      "expiresAt": "2027-01-01T00:00:00.000Z",
+      "short": false,
+      "requestId": "12345678-1234-4123-8123-123456789012"
+    },
+    "body": {},
+    "type": "application/json"
+  },
+  "getInbox": {
+    "method": "GET",
+    "path": "/inboxes/12",
+    "status": 200,
+    "response": {
+      "id": "12",
+      "address": "qa@example.org",
+      "expiresAt": "2027-01-01T00:00:00.000Z",
+      "short": false,
+      "requestId": "12345678-1234-4123-8123-123456789012"
+    },
+    "type": "application/json"
+  },
+  "deleteInbox": {
+    "method": "DELETE",
+    "path": "/inboxes/12",
+    "status": 204,
+    "response": null
+  },
+  "listMessages": {
+    "method": "GET",
+    "path": "/inboxes/12/messages",
+    "status": 200,
+    "response": {
+      "items": [
+        {
+          "id": "34",
+          "sender": "sender@example.org",
+          "subject": "Test",
+          "receivedAt": "2026-12-01T00:00:00.000Z",
+          "rawSize": null,
+          "hasAttachments": 1
+        }
+      ],
+      "next": null,
+      "requestId": "12345678-1234-4123-8123-123456789012"
+    },
+    "type": "application/json"
+  },
+  "getMessage": {
+    "method": "GET",
+    "path": "/inboxes/12/messages/34",
+    "status": 200,
+    "response": {
+      "id": "34",
+      "sender": "sender@example.org",
+      "subject": "Test",
+      "receivedAt": "2026-12-01T00:00:00.000Z",
+      "rawSize": null,
+      "text": "Test",
+      "attachments": [
+        {
+          "id": 0,
+          "filename": "sample.txt"
+        }
+      ],
+      "requestId": "12345678-1234-4123-8123-123456789012"
+    },
+    "type": "application/json"
+  },
+  "deleteMessage": {
+    "method": "DELETE",
+    "path": "/inboxes/12/messages/34",
+    "status": 204,
+    "response": null
+  },
+  "downloadRaw": {
+    "method": "GET",
+    "path": "/inboxes/12/messages/34/raw",
+    "status": 200,
+    "response": "From: sender@example.org\r\nSubject: Test\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"sample\"\r\n\r\n--sample\r\nContent-Type: text/plain\r\n\r\nTest\r\n--sample\r\nContent-Type: text/plain\r\nContent-Disposition: attachment; filename=\"sample.txt\"\r\n\r\nTest\r\n--sample--\r\n",
+    "type": "message/rfc822"
+  },
+  "downloadAttachment": {
+    "method": "GET",
+    "path": "/inboxes/12/messages/34/attachments/0",
+    "status": 200,
+    "response": "Test",
+    "type": "application/octet-stream"
+  }
+}
